@@ -4010,6 +4010,11 @@ body.mr-bubble .product-form__input--pill input[type='radio']:disabled:checked +
     color: var(--footer-newsletter-form-ui-accent) !important;
 }
 
+.footer-newsletter--village-naturals-therapy .footer-newsletter__form .klaviyo-form [data-testid="form-row"]:first-of-type p,
+.footer-newsletter--village-naturals-therapy .footer-newsletter__form .klaviyo-form [data-testid="form-row"]:first-of-type p span {
+    font-family: "Larken", sans-serif !important;
+}
+
 .badge {
     border-radius: 8px;
     font-family: "FuturaPTBold", sans-serif;
