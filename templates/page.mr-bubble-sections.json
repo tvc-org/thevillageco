@@ -20,6 +20,25 @@
     "tvc_slideshow_YYRRVn": {
       "type": "tvc-slideshow",
       "blocks": {
+        "slide_yzmyWR": {
+          "type": "slide",
+          "disabled": true,
+          "settings": {
+            "split_background": "#ffd1dc",
+            "split_text_tone": "dark",
+            "image": "shopify://shop_images/Mr.-Bubble-Holiday-30Off-Gift-Set_c53a88a7-4f94-4cec-8195-87a6c5ae2a49.jpg",
+            "mobile_image": "shopify://shop_images/MB_BlackFridayCyberMonday_MobileBanner_v3_571ad298-db6a-4f8c-bb49-bf0315707dc3.jpg",
+            "preserve_image_aspect_ratio": false,
+            "heading": "The Cyber Monday Event is On!",
+            "text": "<p>Save 30% sitewide with code THANKFUL30. Stock up on bubbly fun, holiday gifts, and more!&nbsp;</p>",
+            "stacked_text_in_media": false,
+            "stacked_desktop_overlay_text_tone": "dark",
+            "stacked_text_position": "bottom_center",
+            "product": "",
+            "link_label": "Shop Now",
+            "link": "shopify://collections/mr-bubble-collections"
+          }
+        },
         "slide_gmyghV": {
           "type": "slide",
           "disabled": true,
@@ -173,6 +192,7 @@
         }
       },
       "block_order": [
+        "slide_yzmyWR",
         "slide_gmyghV",
         "slide_7cfQMG",
         "slide_7ygtjW",
@@ -199,14 +219,14 @@
         "feature_6iAqTx": {
           "type": "feature",
           "settings": {
-            "product": "retro-bubble-bath-kit",
+            "product": "nutcracker-bubble-bath-trio",
             "show_product_badges": false,
             "collection": "",
-            "image": "shopify://shop_images/Mr-Bubble-retro-on-tub_1.jpg",
-            "heading_block": "A Time Capsule of Bubbles",
-            "text": "<p>Created to celebrate Mr. Bubble's 65th birthday, this limited-edition collection is a nostalgic time capsule packed with classic bubbles and retro charm.</p>",
+            "image": "shopify://shop_images/Nutcracker-Bubble-Baths-Festive-Display_1.jpg",
+            "heading_block": "A Nutcracker Suite for Sweet, Sudsy Fun!",
+            "text": "<p>Make bath time a holiday hit with this limited-edition bubble bath set featuring three delightful scents.</p>",
             "link_label": "Shop Now",
-            "link": "shopify://products/retro-bubble-bath-kit"
+            "link": "shopify://products/nutcracker-bubble-bath-trio"
           }
         },
         "feature_h4wPiq": {
