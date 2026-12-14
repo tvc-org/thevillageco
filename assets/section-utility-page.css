@@ -204,6 +204,10 @@
   padding-bottom: 43px;
 }
 
+.utility-page .utility-content section:has(.accordion-container) {
+  padding-bottom: 0;
+}
+
 .utility-page .utility-content section:last-child {
   border-bottom: none;
   margin-bottom: 0;
@@ -368,16 +372,19 @@
 }
 
 :is(.utility-page, .rewards-page) .tab-accordion-system .system-title {
+  align-items: center;
   background: transparent;
   border: 0;
+  box-sizing: border-box;
   color: inherit;
+  column-gap: 1.5rem;
   cursor: pointer;
-  display: flex;
-  align-items: center;
+  display: grid;
   font: inherit;
-  line-height: 57px;
+  grid-template-columns: minmax(0, 1fr) auto;
+  line-height: 1.25;
   min-height: 57px;
-  padding: 0 2rem 0 0;
+  padding: 0.75rem 0.25rem 0.75rem 0;
   position: relative;
   text-align: left;
   width: 100%;
@@ -387,23 +394,26 @@
   font-family: FuturaPTDemi, "Futura PT", Futura, sans-serif;
   font-size: 16px;
   letter-spacing: normal;
-  line-height: 57px;
-  min-height: 57px;
+  margin: 0;
   text-transform: uppercase;
 }
 
 :is(.utility-page, .rewards-page) .accordion-container .system-title__label {
-  flex: 1;
+  display: block;
+  grid-column: 1;
+  line-height: 1.25;
+  margin: 0;
   min-width: 0;
-  padding-right: 1.5rem;
+  padding: 0;
+  text-box-edge: cap alphabetic;
+  text-box-trim: trim-both;
 }
 
 :is(.utility-page, .rewards-page) .accordion-container .system-title__caret {
-  flex-shrink: 0;
-  position: absolute;
-  right: 0.25rem;
-  top: 50%;
-  transform: translateY(-50%);
+  align-self: center;
+  grid-column: 2;
+  position: static;
+  transform: none;
   transition: transform 0.3s ease;
 }
 
@@ -414,7 +424,11 @@
 }
 
 :is(.utility-page, .rewards-page) .accordion-container .system.active .system-title__caret {
-  transform: translateY(-50%) rotate(180deg);
+  transform: rotate(180deg);
+}
+
+:is(.utility-page, .rewards-page) .accordion-container .system:not(.active) > .system-content .content-inner {
+  padding-bottom: 0;
 }
 
 :is(.utility-page, .rewards-page) .accordion-container .system-content {
@@ -449,8 +463,8 @@
   :is(.utility-page, .rewards-page) .accordion-container .system-title,
   :is(.utility-page, .rewards-page) .tab-accordion-system .system-title {
     font-size: 17px;
-    line-height: 62px;
     min-height: 62px;
+    padding-block: 0.875rem;
   }
 }
 
