@@ -440,7 +440,8 @@
   margin-bottom: 0;
 }
 
-:is(.utility-page, .rewards-page) .accordion-container .system:last-child {
+/* Utility FAQ/legal blocks use section border-bottom; skip a second line on the last row. */
+.rewards-page .accordion-container .system:last-child {
   border-bottom: 1px solid var(--utility-border);
 }
 
