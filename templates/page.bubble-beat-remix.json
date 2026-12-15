@@ -1,0 +1,13 @@
+{
+  "sections": {
+    "bubble_beat_remix_landing": {
+      "type": "bubble-beat-remix",
+      "settings": {
+        "form_url": "https://mrbubble.kpicentral.com/"
+      }
+    }
+  },
+  "order": [
+    "bubble_beat_remix_landing"
+  ]
+}

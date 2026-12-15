@@ -1,0 +1,228 @@
+{{ 'section-bubble-beat-remix.css' | asset_url | stylesheet_tag }}
+
+{%- comment -%} Form iframe — placeholder until BBR form URL is ready (same as Smash & Splash for now). {%- endcomment -%}
+<script src="https://mrbubble.kpicentral.com/js/iframeResizer.min.js" defer></script>
+
+<section
+  class="bbr"
+  style="--bbr-checkerboard: url('{{ 'bbr-checkerboard.jpg' | asset_url }}');"
+  aria-label="{{ section.settings.page_label | escape }}"
+>
+  {%- comment -%} Hero — full-bleed, aspect ratio matches bbr-hero assets (2800×1478) {%- endcomment -%}
+  <div class="bbr__hero">
+    <picture class="bbr__hero-picture">
+      <source
+        media="(min-width: 1025px)"
+        srcset="{{ 'bbr-hero.jpg' | asset_url }}"
+      >
+      <img
+        class="bbr__hero-img"
+        src="{{ 'bbr-hero-mobile.jpg' | asset_url }}"
+        alt="Mr. Bubble Bubble Beat Remix featuring DJ Lenny Pearce"
+        width="2800"
+        height="1478"
+        loading="eager"
+        fetchpriority="high"
+      >
+    </picture>
+  </div>
+
+  {%- comment -%} Scrolling ticker — duplicate groups so wide viewports never show a gap {%- endcomment -%}
+  {%- assign bbr_marquee_text = section.settings.marquee_text | escape -%}
+  <div class="bbr__marquee" aria-hidden="true">
+    <div class="bbr__marquee-track">
+      <div class="bbr__marquee-group">
+        {%- for i in (1..4) -%}
+          <p class="bbr__marquee-text">{{ bbr_marquee_text }}</p>
+        {%- endfor -%}
+      </div>
+      <div class="bbr__marquee-group">
+        {%- for i in (1..4) -%}
+          <p class="bbr__marquee-text">{{ bbr_marquee_text }}</p>
+        {%- endfor -%}
+      </div>
+    </div>
+  </div>
+
+  {%- comment -%} Intro (decorative bubbles flank the text panel) {%- endcomment -%}
+  <div class="bbr__intro-wrap">
+    <img
+      class="bbr__intro-bubbles bbr__intro-bubbles--left"
+      src="{{ 'bbr-bubbles-left.png' | asset_url }}"
+      alt=""
+      width="280"
+      height="320"
+      loading="lazy"
+    >
+    <img
+      class="bbr__intro-bubbles bbr__intro-bubbles--right"
+      src="{{ 'bbr-bubbles-right.png' | asset_url }}"
+      alt=""
+      width="360"
+      height="400"
+      loading="lazy"
+    >
+    <div class="bbr__intro">
+      <div class="bbr__intro-copy rte">
+        {{ section.settings.intro_copy }}
+      </div>
+      {%- if section.settings.intro_cta != blank -%}
+        <p class="bbr__intro-cta">{{ section.settings.intro_cta | escape }}</p>
+      {%- endif -%}
+    </div>
+  </div>
+
+  {%- comment -%} Prize visual + entry form (gifts first on mobile per comp) {%- endcomment -%}
+  <div class="bbr__lower">
+    <div class="bbr__gifts-col">
+      <img
+        class="bbr__gifts-img"
+        src="{{ 'bbr-gifts.jpg' | asset_url }}"
+        alt="Mr. Bubble Bubble Beat Remix kit giveaway prizes"
+        width="1400"
+        height="1200"
+        loading="lazy"
+      >
+    </div>
+
+    <div class="bbr__form-col">
+      <div class="bbr__form-card">
+        <h2 class="bbr__form-title">{{ section.settings.form_heading | escape }}</h2>
+        {%- if section.settings.form_subcopy != blank -%}
+          <p class="bbr__form-subcopy">{{ section.settings.form_subcopy | escape }}</p>
+        {%- endif -%}
+        {%- liquid
+          assign bbr_form_url = section.settings.form_url
+          if bbr_form_url == blank
+            assign bbr_form_url = 'https://mrbubble.kpicentral.com/'
+          endif
+        -%}
+        <div class="bbr__form-shell">
+          <iframe
+            id="bubble-beat-remix-entry-iframe"
+            src="{{ bbr_form_url }}"
+            title="{{ section.settings.form_iframe_title | escape }}"
+            width="100%"
+            scrolling="no"
+          ></iframe>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<script>
+  (function () {
+    var iframeSelector = '#bubble-beat-remix-entry-iframe';
+
+    function initBbrIframe() {
+      if (typeof iFrameResize !== 'function') return;
+      iFrameResize({ log: false, checkOrigin: false }, iframeSelector);
+    }
+
+    if (document.readyState === 'loading') {
+      document.addEventListener('DOMContentLoaded', initBbrIframe);
+    } else {
+      initBbrIframe();
+    }
+    window.addEventListener('load', initBbrIframe);
+  })();
+
+  (function () {
+    var wrap = document.querySelector('.bbr__intro-wrap');
+    var cta = wrap && wrap.querySelector('.bbr__intro-cta');
+    if (!wrap || !cta) return;
+
+    function syncCtaOverhang() {
+      wrap.style.setProperty('--bbr-cta-overhang', Math.ceil(cta.offsetHeight / 2) + 'px');
+    }
+
+    syncCtaOverhang();
+
+    if (typeof ResizeObserver !== 'undefined') {
+      new ResizeObserver(syncCtaOverhang).observe(cta);
+    } else {
+      window.addEventListener('resize', syncCtaOverhang);
+    }
+  })();
+</script>
+
+{% schema %}
+{
+  "name": "Bubble Beat Remix Landing",
+  "tag": "div",
+  "class": "section-bubble-beat-remix",
+  "settings": [
+    {
+      "type": "text",
+      "id": "page_label",
+      "label": "Accessible page label",
+      "default": "Bubble Beat Remix"
+    },
+    {
+      "type": "header",
+      "content": "Marquee"
+    },
+    {
+      "type": "text",
+      "id": "marquee_text",
+      "label": "Marquee text",
+      "default": "ENTER FOR A CHANCE TO WIN A MR. BUBBLE REMIX KIT! "
+    },
+    {
+      "type": "header",
+      "content": "Intro"
+    },
+    {
+      "type": "richtext",
+      "id": "intro_copy",
+      "label": "Intro body",
+      "default": "<p>In celebration of National Bubble Bath Day on January 8th, Mr. Bubble is teaming up with DJ Lenny Pearce for a fresh remix of our classic jingle, and you’re invited to the party.</p><p>We’re giving away Mr. Bubble Remix Kits loaded with everything you need to turn bath time into a party, like a bluetooth speaker, flashing disco ducks, and plenty of bubbly excitement.</p>"
+    },
+    {
+      "type": "text",
+      "id": "intro_cta",
+      "label": "Intro callout",
+      "default": "Check back on January 8th to enter. Sign up below for a reminder."
+    },
+    {
+      "type": "header",
+      "content": "Form"
+    },
+    {
+      "type": "text",
+      "id": "form_heading",
+      "label": "Form heading",
+      "default": "Sign up for a reminder to claim your limited-edition Mr. Bubble Remix Kit!"
+    },
+    {
+      "type": "textarea",
+      "id": "form_subcopy",
+      "label": "Form subcopy",
+      "default": "On Friday, January 8, 2027 at 8:00 AM ET, be one of the first two hundred (200) people to claim a limited edition Mr. Bubble Remix Kit! Sign up below to receive an email reminder two days before."
+    },
+    {
+      "type": "text",
+      "id": "form_url",
+      "label": "Form iframe URL",
+      "info": "Leave blank to use the Smash & Splash placeholder until the Bubble Beat Remix form is ready.",
+      "default": "https://mrbubble.kpicentral.com/"
+    },
+    {
+      "type": "text",
+      "id": "form_iframe_title",
+      "label": "Form iframe title",
+      "default": "Bubble Beat Remix entry form"
+    }
+  ],
+  "presets": [
+    {
+      "name": "Bubble Beat Remix Landing",
+      "category": "Custom Content"
+    }
+  ],
+  "enabled_on": {
+    "templates": ["page"]
+  }
+}
+{% endschema %}
