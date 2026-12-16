@@ -38,10 +38,6 @@
 .bbr__hero {
   --bbr-hero-aspect: 2800 / 1478;
   position: relative;
-  width: 100vw;
-  max-width: 100vw;
-  margin-left: calc(50% - 50vw);
-  margin-right: calc(50% - 50vw);
   aspect-ratio: var(--bbr-hero-aspect);
   background-color: var(--bbr-sky);
   overflow: hidden;
@@ -67,6 +63,7 @@
   color: var(--bbr-white);
   overflow: hidden;
   padding: 12px 0;
+  overflow: hidden;
 }
 
 .bbr__marquee-track {
@@ -85,7 +82,7 @@
 .bbr__marquee-text {
   font-family: 'Bubbly', 'FuturaPTBold', sans-serif;
   font-size: 32px;
-  font-weight: 700;
+  font-weight: normal;
   letter-spacing: 0.04em;
   line-height: 1;
   margin: 0;
@@ -186,7 +183,7 @@
   max-width: none;
   /* Half the CTA hangs below the panel; this keeps wrap padding clear when the label wraps. */
   margin: 0 0 var(--bbr-cta-overhang, 2.5rem);
-  padding: 28px 20px 4.5rem;
+  padding: 28px 40px 4.5rem;
   background: rgba(84, 170, 223, 0.4);
   border-radius: 46px;
   text-align: center;
@@ -242,7 +239,7 @@
 
   .bbr__intro {
     margin-bottom: var(--bbr-cta-overhang, 4.5rem);
-    padding: 36px 48px 7rem;
+    padding: 36px 70px 7rem;
     border-radius: 60px;
   }
 
