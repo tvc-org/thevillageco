@@ -219,8 +219,8 @@
   max-width: calc(100% - 32px);
   margin: 0 !important;
   padding: 12px 20px;
-  background-color: #dd5d95;
-  border-radius: 12px;
+  background-color: var(--bbr-pink-marquee);
+  border-radius: var(--bbr-radius-pill);
   font-family: FuturaPTMedium, 'Futura PT', Futura, sans-serif;
   font-size: 15px;
   line-height: 1.45;
@@ -231,10 +231,6 @@
 @media screen and (min-width: 1025px) {
   .bbr__intro-wrap {
     padding: 118px 4% 48px;
-  }
-
-  .bbr__intro-cta {
-    border-radius: var(--bbr-radius-pill);
   }
 
   .bbr__intro {
@@ -389,4 +385,10 @@
   .bbr__intro-cta {
     width: 70% !important;
   }
+}
+
+/* This template only: drop the newsletter top rule and the stack gap above VIP signup. */
+body.template-suffix-bubble-beat-remix main#MainContent + * .footer-newsletter-section {
+  margin-top: 0;
+  border-top: none;
 }
