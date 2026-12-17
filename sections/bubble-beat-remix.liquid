@@ -1,7 +1,7 @@
 {{ 'section-bubble-beat-remix.css' | asset_url | stylesheet_tag }}
 
-{%- comment -%} Form iframe — placeholder until BBR form URL is ready (same as Smash & Splash for now). {%- endcomment -%}
-<script src="https://mrbubble.kpicentral.com/js/iframeResizer.min.js" defer></script>
+{%- comment -%} iframeResizer — load before the form iframe (KPI: place in head). {%- endcomment -%}
+<script src="https://mrbubble.kpicentral.com/js/iframeResizer.min.js"></script>
 
 <section
   class="bbr"
@@ -86,48 +86,28 @@
     </div>
 
     <div class="bbr__form-col">
-      <div class="bbr__form-card">
-        <h2 class="bbr__form-title">{{ section.settings.form_heading | escape }}</h2>
-        {%- if section.settings.form_subcopy != blank -%}
-          <p class="bbr__form-subcopy">{{ section.settings.form_subcopy | escape }}</p>
-        {%- endif -%}
+      <div class="bbr__form-shell">
         {%- liquid
           assign bbr_form_url = section.settings.form_url
           if bbr_form_url == blank
-            assign bbr_form_url = 'https://mrbubble.kpicentral.com/'
+            assign bbr_form_url = 'https://mrbubble.kpicentral.com/BubbleBeatRemix'
           endif
         -%}
-        <div class="bbr__form-shell">
-          <iframe
-            id="bubble-beat-remix-entry-iframe"
-            src="{{ bbr_form_url }}"
-            title="{{ section.settings.form_iframe_title | escape }}"
-            width="100%"
-            scrolling="no"
-          ></iframe>
-        </div>
+        <iframe
+          src="{{ bbr_form_url }}"
+          title="{{ section.settings.form_iframe_title | escape }}"
+          width="100%"
+          scrolling="no"
+        ></iframe>
       </div>
     </div>
   </div>
 </section>
 
+{%- comment -%} iframeResizer — place as close as possible to the end of the page. {%- endcomment -%}
+<script>iFrameResize({ log: false, checkOrigin: false });</script>
+
 <script>
-  (function () {
-    var iframeSelector = '#bubble-beat-remix-entry-iframe';
-
-    function initBbrIframe() {
-      if (typeof iFrameResize !== 'function') return;
-      iFrameResize({ log: false, checkOrigin: false }, iframeSelector);
-    }
-
-    if (document.readyState === 'loading') {
-      document.addEventListener('DOMContentLoaded', initBbrIframe);
-    } else {
-      initBbrIframe();
-    }
-    window.addEventListener('load', initBbrIframe);
-  })();
-
   (function () {
     var wrap = document.querySelector('.bbr__intro-wrap');
     var cta = wrap && wrap.querySelector('.bbr__intro-cta');
@@ -205,8 +185,8 @@
       "type": "text",
       "id": "form_url",
       "label": "Form iframe URL",
-      "info": "Leave blank to use the Smash & Splash placeholder until the Bubble Beat Remix form is ready.",
-      "default": "https://mrbubble.kpicentral.com/"
+      "info": "KPI Bubble Beat Remix form. Their Terms link stays dead until the client doc is published.",
+      "default": "https://mrbubble.kpicentral.com/BubbleBeatRemix"
     },
     {
       "type": "text",

@@ -332,9 +332,8 @@
 .bbr__form-shell iframe {
   display: block;
   width: 100%;
-  min-height: 480px;
   border: 0;
-  border-radius: 1.5rem;
+  border-radius: 2em;
   background: transparent;
 }
 
