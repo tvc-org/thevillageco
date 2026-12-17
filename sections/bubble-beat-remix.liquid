@@ -1,7 +1,7 @@
 {{ 'section-bubble-beat-remix.css' | asset_url | stylesheet_tag }}
 
 {%- comment -%} iframeResizer — load before the form iframe (KPI: place in head). {%- endcomment -%}
-<script src="https://mrbubble.kpicentral.com/js/iframeResizer.min.js"></script>
+<script src="https://mrbubble.kpicentral.com/js/iframeResizer.min.js" defer></script>
 
 <section
   class="bbr"
@@ -94,6 +94,7 @@
           endif
         -%}
         <iframe
+          id="bubble-beat-remix-entry-iframe"
           src="{{ bbr_form_url }}"
           title="{{ section.settings.form_iframe_title | escape }}"
           width="100%"
@@ -104,8 +105,25 @@
   </div>
 </section>
 
-{%- comment -%} iframeResizer — place as close as possible to the end of the page. {%- endcomment -%}
-<script>iFrameResize({ log: false, checkOrigin: false });</script>
+{%- comment -%} iframeResizer — deferred library, so init after it has run. {%- endcomment -%}
+<script>
+  (function () {
+    var iframeSelector = '#bubble-beat-remix-entry-iframe';
+
+    function initBbrIframe() {
+      if (typeof iFrameResize !== 'function') return;
+      iFrameResize({ log: false, checkOrigin: false }, iframeSelector);
+    }
+
+    if (document.readyState === 'loading') {
+      document.addEventListener('DOMContentLoaded', initBbrIframe);
+    } else {
+      initBbrIframe();
+    }
+
+    window.addEventListener('load', initBbrIframe);
+  })();
+</script>
 
 <script>
   (function () {
