@@ -20,6 +20,25 @@
     "tvc_slideshow_YYRRVn": {
       "type": "tvc-slideshow",
       "blocks": {
+        "slide_cYq7WK": {
+          "type": "slide",
+          "disabled": true,
+          "settings": {
+            "split_background": "#ffd1dc",
+            "split_text_tone": "dark",
+            "image": "shopify://shop_images/MB_Winter_Bath.jpg",
+            "mobile_image": "shopify://shop_images/MB_Winter_Bath_mobile.jpg",
+            "preserve_image_aspect_ratio": false,
+            "heading": "Winter header",
+            "text": "<p>Add descriptive text for this slide.</p>",
+            "stacked_text_in_media": false,
+            "stacked_desktop_overlay_text_tone": "dark",
+            "stacked_text_position": "bottom_center",
+            "product": "",
+            "link_label": "",
+            "link": ""
+          }
+        },
         "slide_G7PVid": {
           "type": "slide",
           "disabled": true,
@@ -211,6 +230,7 @@
         }
       },
       "block_order": [
+        "slide_cYq7WK",
         "slide_G7PVid",
         "slide_yzmyWR",
         "slide_gmyghV",
