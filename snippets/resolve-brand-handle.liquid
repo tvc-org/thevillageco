@@ -107,7 +107,7 @@
       endif
     endfor
 
-    if template.suffix contains 'mr-bubble' or template.suffix contains 'kids-corner' or current_url contains 'mr-bubble' or current_url contains 'kids-corner' or last_segment contains 'mr-bubble' or last_segment contains 'kids-corner'
+    if template.suffix contains 'mr-bubble' or template.suffix contains 'kids-corner' or template.suffix contains 'bubble-beat-remix' or current_url contains 'mr-bubble' or current_url contains 'kids-corner' or current_url contains 'bubble-beat-remix' or last_segment contains 'mr-bubble' or last_segment contains 'kids-corner' or last_segment contains 'bubble-beat-remix'
       for block in resolved_brand_blocks
         if block.settings.text == 'Mr. Bubble'
           assign current_brand = block
@@ -185,7 +185,7 @@
     vendors (Bath Shoppe, Hallu, DEP, etc.) fall through to the-village-co.
   {%- endcomment -%}
   {%- liquid
-    if template.suffix contains 'mr-bubble' or template.suffix contains 'kids-corner' or current_url contains 'mr-bubble' or current_url contains 'kids-corner' or last_segment contains 'mr-bubble' or last_segment contains 'kids-corner'
+    if template.suffix contains 'mr-bubble' or template.suffix contains 'kids-corner' or template.suffix contains 'bubble-beat-remix' or current_url contains 'mr-bubble' or current_url contains 'kids-corner' or current_url contains 'bubble-beat-remix' or last_segment contains 'mr-bubble' or last_segment contains 'kids-corner' or last_segment contains 'bubble-beat-remix'
       assign brand_handle = 'mr-bubble'
     elsif template.suffix contains 'therapy' or current_url contains 'therapy' or last_segment contains 'therapy'
       assign brand_handle = 'village-naturals-therapy'
