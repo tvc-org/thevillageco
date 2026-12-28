@@ -257,7 +257,6 @@
             "text": "MRB - Shop All",
             "product_list": [],
             "collection_list": [
-              "mr-bubble-holiday-gifts",
               "mr-bubble-new-products",
               "mr-bubble-baby-bubble",
               "mr-bubble-on-sale"
@@ -467,11 +466,10 @@
             "nav_parent_title": "Shop All",
             "text": "VNT - Shop All",
             "product_list": [
-              "hydrate-bath-enhancer-vitamin-booster-serum"
+              "hydrate-bath-enhancer-vitamin-booster-serum",
+              "glow-magnesium-bath-flakes"
             ],
-            "collection_list": [
-              "village-naturals-therapy-holiday-gifts"
-            ],
+            "collection_list": [],
             "article_1": "",
             "article_2": "",
             "article_3": "",
