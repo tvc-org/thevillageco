@@ -272,12 +272,12 @@
         "feature_h4wPiq": {
           "type": "feature",
           "settings": {
-            "product": "nutcracker-sponge",
+            "product": "bath-body-paints",
             "show_product_badges": false,
             "collection": "",
-            "image": "shopify://shop_images/Festive-Nutcracker-Bath-Sponge-Scene_5d7578aa-12e9-4bf7-9eb5-fedfec2eae91.jpg",
-            "heading_block": "The Perfect Stocking Stuffer",
-            "text": "<p>Bring a little extra magic to bath time this holiday season with festive holiday bath sponges.</p>",
+            "image": "shopify://shop_images/MB_BathPaint.jpg",
+            "heading_block": "NEW! Bath Time Body Paints",
+            "text": "<p>A colorful, mess-free way for kids to express their creativity to draw on themselves, the tub, tile & glass!</p>",
             "link_label": "Shop Now",
             "link": "shopify://products/nutcracker-sponge"
           }
